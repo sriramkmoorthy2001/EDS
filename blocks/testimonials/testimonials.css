@@ -1,0 +1,203 @@
+main > .testimonials-container {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin: 0;
+  padding: 112px 0;
+}
+
+/* soft violet glow behind the carousel */
+main > .testimonials-container::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: -200px;
+  left: -160px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(107 79 224 / 12%), transparent 68%);
+}
+
+.testimonials-panel {
+  position: relative;
+}
+
+/* every slide sits in the same grid cell, so the carousel is as tall as the longest one;
+   the bottom padding leaves room for the controls tucked into the corner */
+.testimonials-track {
+  display: grid;
+  padding-bottom: 80px;
+}
+
+.testimonials-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 40px;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.6s;
+}
+
+@media (width >= 900px) {
+  .testimonials-slide.has-portrait {
+    grid-template-columns: 5fr 7fr;
+    gap: 88px;
+  }
+}
+
+.testimonials-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* large portrait with a tinted block behind it */
+.testimonials-portrait {
+  position: relative;
+  max-width: 460px;
+  aspect-ratio: 4 / 5;
+}
+
+.testimonials-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 24px -24px -24px 24px;
+  border-radius: 44px;
+  background: var(--accent-color-light);
+}
+
+.testimonials-portrait picture,
+.testimonials-portrait img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 44px;
+  object-fit: cover;
+  box-shadow: 0 36px 60px -30px rgb(13 12 34 / 40%);
+}
+
+.testimonials-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 32px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #fff;
+}
+
+.testimonials-mark svg {
+  width: 28px;
+  height: 28px;
+}
+
+.testimonials-slide blockquote {
+  max-width: 900px;
+  margin: 0 0 36px;
+  color: var(--ink);
+  font-size: clamp(26px, 3.2vw, 48px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+.testimonials-slide figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.testimonials-slide figcaption strong {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.testimonials-slide figcaption span {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.testimonials-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonials-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 12px;
+}
+
+.testimonials-dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(13 12 34 / 22%);
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, width 0.3s ease;
+}
+
+.testimonials-dot:hover {
+  background: rgb(13 12 34 / 55%);
+}
+
+.testimonials-dot.is-active {
+  width: 28px;
+  background: var(--ink);
+}
+
+.testimonials-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--soft-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.testimonials-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.testimonials-arrow:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.testimonials-arrow:focus-visible,
+.testimonials-dot:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-slide,
+  .testimonials-dot,
+  .testimonials-arrow {
+    transition: none;
+  }
+}

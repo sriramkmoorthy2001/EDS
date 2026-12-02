@@ -1,0 +1,87 @@
+main > .parallax-container {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: max(520px, 100vh);
+  min-height: max(520px, 100svh);
+  margin: 0;
+  padding: 56px 0;
+  background: var(--soft);
+}
+
+@media (width >= 900px) {
+  main > .parallax-container {
+    min-height: max(620px, 100vh);
+    min-height: max(620px, 100svh);
+    padding: 64px 0;
+  }
+}
+
+.parallax-container > div {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* the photo is taller than the band, and scripts move it slower than the page */
+.parallax-bg {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.parallax-photo {
+  position: absolute;
+  inset: -18% 0;
+  will-change: transform;
+}
+
+.parallax-photo picture,
+.parallax-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a light veil keeps the photo calm behind the card */
+.parallax-container::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(13 12 34 / 28%) 0%, rgb(13 12 34 / 4%) 70%);
+}
+
+.parallax-card {
+  max-width: 540px;
+  border-radius: 40px;
+  background: #fff;
+  padding: 44px 36px;
+  box-shadow: 0 50px 90px -40px rgb(13 12 34 / 55%);
+}
+
+@media (width >= 900px) {
+  .parallax-card {
+    padding: 56px 52px;
+  }
+}
+
+.parallax-card h2 {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: clamp(32px, 3.8vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.parallax-card p {
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.65;
+}
