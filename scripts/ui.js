@@ -13,9 +13,19 @@ export function createArrowCircle() {
   return span;
 }
 
+// an intro row has content only in its first cell; the other cells are empty
+function isIntroRow(row) {
+  const [first, ...rest] = row.children;
+  return !!first
+    && first.textContent.trim() !== ''
+    && rest.every((cell) => !cell.textContent.trim() && !cell.querySelector('img'));
+}
+
 /**
- * Reads an optional section intro from the top of a block. Leading rows that
- * have a single cell are the intro: first a heading, then an optional text.
+ * Reads an optional section intro from the top of a block. Leading rows whose
+ * only filled cell is the first one are the intro: first a heading, then an
+ * optional text. The other cells may be empty (da.live tables always have all
+ * the block's columns), so empty cells are ignored.
  * Those rows are removed from the block so the rest can be read as data.
  * @param {Element} block The block element
  * @returns {{heading?: string, desc?: string}}
@@ -24,7 +34,7 @@ export function extractIntro(block) {
   const rows = [...block.children];
   const intro = {};
   let consumed = 0;
-  while (consumed < 2 && rows[consumed] && rows[consumed].children.length === 1) {
+  while (consumed < 2 && rows[consumed] && isIntroRow(rows[consumed])) {
     const cell = rows[consumed].firstElementChild;
     const heading = cell.querySelector('h1,h2,h3,h4');
     const text = cell.textContent.trim();
