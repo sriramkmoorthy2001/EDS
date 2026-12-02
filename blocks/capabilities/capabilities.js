@@ -3,7 +3,12 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
 function observeRise(root) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+        // drop the stagger delay once revealed so hover effects respond instantly
+        setTimeout(() => { e.target.style.transitionDelay = ''; }, 1500);
+      }
     });
   }, { threshold: 0.1 });
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -35,7 +40,8 @@ export default function decorate(block) {
   cards.forEach(({ picture, title, desc }, i) => {
     const card = document.createElement('div');
     card.className = 'capabilities-card rise';
-    card.style.transitionDelay = `${i * 70}ms`;
+    card.tabIndex = 0;
+    card.style.transitionDelay = `${i * 90}ms`;
 
     const bg = document.createElement('div');
     bg.className = 'capabilities-card-bg';
@@ -47,7 +53,7 @@ export default function decorate(block) {
 
     const content = document.createElement('div');
     content.className = 'capabilities-card-content';
-    content.innerHTML = `<h3>${title}</h3><p>${desc}</p>`;
+    content.innerHTML = `<h3>${title}</h3><div class="capabilities-card-body"><p>${desc}</p></div>`;
     card.append(content);
 
     grid.append(card);

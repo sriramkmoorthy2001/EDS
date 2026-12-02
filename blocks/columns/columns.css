@@ -31,3 +31,20 @@
     order: unset;
   }
 }
+
+/* single-column section intro (heading + text), e.g. "What the Platform Enables" */
+.columns.columns-1-cols h2 {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.columns.columns-1-cols p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.65;
+}

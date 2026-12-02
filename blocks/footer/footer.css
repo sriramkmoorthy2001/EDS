@@ -1,21 +1,63 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: rgb(255 255 255 / 70%);
+  font-size: 15px;
+}
+
+/* soft primary-colour glow in the corner */
+footer::before {
+  content: '';
+  position: absolute;
+  top: -220px;
+  left: -140px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(0 120 212 / 38%), transparent 68%);
+  pointer-events: none;
 }
 
 footer .footer > div {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 40px;
   margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  max-width: var(--container);
+  padding: 72px 24px 32px;
 }
 
 footer .footer h2,
-footer .footer h3 {
-  margin-top: 0;
-  font-size: var(--body-font-size-s);
+footer .footer h3,
+footer .footer strong {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+footer .footer p {
+  margin: 0;
+}
+
+/* first column is the brand: big name, quiet tagline */
+footer .footer > div > div:first-child h2,
+footer .footer > div > div:first-child h3,
+footer .footer > div > div:first-child strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+footer .footer > div > div:first-child p {
+  max-width: 320px;
+  line-height: 1.6;
 }
 
 footer .footer ul {
@@ -25,19 +67,87 @@ footer .footer ul {
 }
 
 footer .footer li {
-  margin: 8px 0;
-}
-
-footer .footer p {
-  margin: 0;
+  margin: 12px 0;
 }
 
 footer .footer a:any-link {
-  color: var(--dark-color);
+  position: relative;
+  display: inline-block;
+  color: rgb(255 255 255 / 70%);
+  transition: color 0.2s ease;
+}
+
+/* underline that draws in from the left on hover */
+footer .footer a:any-link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 footer .footer a:hover {
-  color: var(--accent-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+footer .footer a:hover::after {
+  transform: scaleX(1);
+}
+
+/* copyright row */
+footer .footer .footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  padding-top: 28px;
+  color: rgb(255 255 255 / 55%);
+  font-size: 14px;
+}
+
+footer .footer .footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+footer .footer .footer-top .arrow-circle {
+  border-color: rgb(255 255 255 / 25%);
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* the shared arrow points up-right; here it points up */
+footer .footer .footer-top .arrow-circle svg {
+  transform: rotate(-45deg);
+}
+
+footer .footer .footer-top:hover .arrow-circle {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+  transform: translateY(-3px);
+}
+
+footer .footer .footer-top:hover .arrow-circle svg {
+  transform: rotate(-45deg);
 }
 
 @media (width >= 600px) {
@@ -48,7 +158,25 @@ footer .footer a:hover {
 
 @media (width >= 900px) {
   footer .footer > div {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    padding: 40px 32px 24px;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    padding: 88px 32px 36px;
+  }
+}
+
+footer .footer > div > .footer-bottom {
+  grid-column: 1 / -1;
+}
+
+@media (width < 600px) {
+  footer .footer .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer .footer a:any-link,
+  footer .footer a:any-link::after {
+    transition: none;
   }
 }

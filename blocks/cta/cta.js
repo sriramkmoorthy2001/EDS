@@ -1,3 +1,5 @@
+import { createArrowCircle } from '../../scripts/ui.js';
+
 function observeRise(root) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -39,7 +41,8 @@ export default function decorate(block) {
       const btn = document.createElement('a');
       btn.href = a.href;
       btn.textContent = a.textContent;
-      btn.className = `cta-btn ${i === 0 ? 'cta-btn-white' : 'cta-btn-outline'}`;
+      btn.className = `cta-btn ${i === 0 ? 'cta-btn-white arrow-trigger' : 'cta-btn-outline'}`;
+      if (i === 0) btn.append(createArrowCircle());
       btnRow.append(btn);
     });
     inner.append(btnRow);

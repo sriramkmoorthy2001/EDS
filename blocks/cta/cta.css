@@ -1,40 +1,94 @@
+@keyframes cta-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(60px, -30px) scale(1.15);
+  }
+}
+
 .cta-container {
-  background: #1a1a1a;
+  background: transparent;
   margin: 0;
-  padding: 80px 0;
+  padding: 0 0 96px;
+}
+
+main > .cta-container {
+  margin: 0;
 }
 
 .cta-container .cta-wrapper {
-  max-width: 1160px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 @media (width >= 900px) {
   .cta-container .cta-wrapper {
-    padding: 0 48px;
+    padding: 0 32px;
   }
 }
 
 .cta-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 36px;
+  background: var(--ink);
+  padding: 96px 32px;
   text-align: center;
   color: #fff;
 }
 
+/* slow-moving blue glows behind the call to action */
+.cta-inner::before,
+.cta-inner::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: cta-drift 18s ease-in-out infinite;
+}
+
+.cta-inner::before {
+  top: -160px;
+  left: 6%;
+  width: 380px;
+  height: 380px;
+  background: rgb(0 120 212 / 45%);
+}
+
+.cta-inner::after {
+  right: 4%;
+  bottom: -180px;
+  width: 340px;
+  height: 340px;
+  background: rgb(107 79 224 / 40%);
+  animation-delay: -9s;
+}
+
+.cta-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
 .cta-inner h2 {
-  font-size: clamp(26px, 3vw, 40px);
+  font-size: clamp(32px, 4.6vw, 60px);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: 0 0 14px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 0 0 18px;
   color: #fff;
 }
 
 .cta-inner p {
-  font-size: 16px;
-  color: rgb(255 255 255 / 65%);
-  max-width: 480px;
+  font-size: 18px;
+  color: rgb(255 255 255 / 70%);
+  max-width: 560px;
   margin: 0 auto 36px;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .cta-btns {
@@ -47,26 +101,46 @@
 .cta-btn {
   display: inline-flex;
   align-items: center;
-  padding: 11px 24px;
-  border-radius: 4px;
-  font-weight: 600;
+  height: 52px;
+  box-sizing: border-box;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-weight: 700;
   font-size: 15px;
   text-decoration: none;
   border: 1px solid transparent;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.25s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
 }
 
 a.cta-btn-white {
+  gap: 14px;
+  padding: 0 7px 0 28px;
   background: #fff;
-  color: #1a1a1a;
+  color: var(--ink);
   border-color: #fff;
 }
 
+a.cta-btn-white .arrow-circle {
+  border-color: transparent;
+  background: var(--accent-color);
+  color: #fff;
+}
+
 a.cta-btn-white:hover {
-  background: #f0f0f0;
-  border-color: #f0f0f0;
-  color: #1a1a1a;
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
   text-decoration: none;
+}
+
+a.cta-btn-white.arrow-trigger:hover .arrow-circle {
+  border-color: #fff;
+  background: #fff;
+  color: var(--accent-color);
 }
 
 a.cta-btn-outline {
@@ -80,4 +154,15 @@ a.cta-btn-outline:hover {
   border-color: rgb(255 255 255 / 80%);
   color: #fff;
   text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-inner::before,
+  .cta-inner::after {
+    animation: none;
+  }
+
+  .cta-btn {
+    transition: none;
+  }
 }

@@ -1,4 +1,5 @@
 import { getMetadata } from '../../scripts/aem.js';
+import { createArrowCircle } from '../../scripts/ui.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
@@ -149,6 +150,17 @@ export default async function decorate(block) {
         }
       });
     });
+  }
+
+  // the nav call to action uses the shared primary style
+  const toolLink = nav.querySelector('.nav-tools a');
+  if (toolLink) {
+    const label = document.createElement('span');
+    label.textContent = toolLink.textContent;
+    toolLink.textContent = '';
+    toolLink.className = 'cta-primary arrow-trigger';
+    toolLink.append(label, createArrowCircle());
+    toolLink.closest('p')?.classList.remove('button-wrapper');
   }
 
   // hamburger for mobile

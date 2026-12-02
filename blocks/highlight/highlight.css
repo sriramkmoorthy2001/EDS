@@ -1,11 +1,12 @@
-.highlight-container .highlight-wrapper {
-  max-width: unset;
-  padding: 0;
+/* sits in the standard content column as a rounded card, like the landing page visuals */
+main > .section.highlight-container:first-of-type {
+  margin-top: 8px;
 }
 
 .highlight {
   position: relative;
   overflow: hidden;
+  border-radius: 32px;
 }
 
 .highlight-track {
@@ -93,8 +94,8 @@
   font-size: clamp(28px, 4.2vw, 46px);
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.022em;
-  color: var(--text-color, #1a1a1a);
+  letter-spacing: -0.035em;
+  color: var(--ink, #0d0c22);
 }
 
 .highlight-heading * {
@@ -109,34 +110,8 @@
   margin: 0 0 28px;
   font-size: 17px;
   line-height: 1.7;
-  color: var(--dark-color, #505050);
+  color: var(--muted, #6e6d7a);
   max-width: 46ch;
-}
-
-a.highlight-cta {
-  display: inline-flex;
-  align-items: center;
-  border-radius: var(--radius-s, 4px);
-  background-color: var(--accent-color, #0078d4);
-  color: #fff;
-  border: 1px solid var(--accent-color, #0078d4);
-  padding: 11px 24px;
-  font-weight: 600;
-  font-size: 15px;
-  text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-a.highlight-cta:hover {
-  background-color: #106ebe;
-  border-color: #106ebe;
-  color: #fff;
-  text-decoration: none;
-}
-
-a.highlight-cta:focus-visible {
-  outline: 2px solid var(--accent-color, #0078d4);
-  outline-offset: 2px;
 }
 
 /* carousel controls - centered bottom bar */
@@ -253,7 +228,7 @@ a.highlight-cta:focus-visible {
 
 .highlight-dot.is-active {
   width: 22px;
-  background-color: var(--accent-color, #0078d4);
+  background-color: var(--ink, #0d0c22);
 }
 
 .highlight-dot:focus-visible {

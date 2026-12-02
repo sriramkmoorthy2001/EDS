@@ -1,7 +1,12 @@
 function observeRise(root) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+        // drop the stagger delay once revealed so hover effects respond instantly
+        setTimeout(() => { e.target.style.transitionDelay = ''; }, 1500);
+      }
     });
   }, { threshold: 0.1 });
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -34,15 +39,16 @@ export default function decorate(block) {
       <h3>${headA}</h3>
       <p>${descA}</p>
       <ul class="compare-list compare-list-std">
-        ${featuresA.map((f) => `<li><span class="compare-icon"></span>${f}</li>`).join('')}
+        ${featuresA.map((f, i) => `<li style="--i:${i}"><span class="compare-icon"></span>${f}</li>`).join('')}
       </ul>
     </div>
+    <span class="compare-vs" aria-hidden="true">VS</span>
     <div class="compare-col compare-col-plus">
       <span class="compare-badge compare-badge-plus">With Custom Blocks</span>
       <h3>${headB}</h3>
       <p>${descB}</p>
       <ul class="compare-list compare-list-plus">
-        ${featuresB.map((f) => `<li><span class="compare-icon"></span>${f}</li>`).join('')}
+        ${featuresB.map((f, i) => `<li style="--i:${i}"><span class="compare-icon"></span>${f}</li>`).join('')}
       </ul>
     </div>`;
 

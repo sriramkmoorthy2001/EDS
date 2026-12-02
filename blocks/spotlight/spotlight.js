@@ -1,67 +1,18 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createArrowCircle } from '../../scripts/ui.js';
 
 function observeRise(root) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
     });
   }, { threshold: 0.1 });
   requestAnimationFrame(() => requestAnimationFrame(() => {
     root.querySelectorAll('.rise').forEach((el) => io.observe(el));
   }));
-}
-
-function buildMockup() {
-  const wrap = document.createElement('div');
-  wrap.className = 'spotlight-mockup';
-  wrap.innerHTML = `
-    <div class="spotlight-titlebar">
-      <div class="spotlight-tab-label">
-        <span class="spotlight-tab-dot"></span>EDS Reports
-      </div>
-      <div class="spotlight-win-controls">
-        <span class="spotlight-win-btn">&#x2013;</span>
-        <span class="spotlight-win-btn">&#x25A1;</span>
-        <span class="spotlight-win-btn spotlight-win-close">&#x2715;</span>
-      </div>
-    </div>
-    <div class="spotlight-toolbar">
-      <div class="spotlight-search">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        Search reports by title…
-      </div>
-      <div class="spotlight-chips">
-        <button class="spotlight-chip on" data-tag="" type="button">All</button>
-        <button class="spotlight-chip" data-tag="Annual" type="button">Annual</button>
-        <button class="spotlight-chip" data-tag="Monthly" type="button">Monthly</button>
-        <button class="spotlight-chip" data-tag="Quarterly" type="button">Quarterly</button>
-      </div>
-    </div>
-    <div class="spotlight-cards">
-      <div class="spotlight-card" data-tag="Annual">
-        <div class="spotlight-card-img" style="background:#eef2f6"><span class="spotlight-card-badge">Annual</span></div>
-        <div class="spotlight-card-body"><div class="sph"></div><div class="sph s"></div><div class="sph xs"></div></div>
-      </div>
-      <div class="spotlight-card" data-tag="Monthly">
-        <div class="spotlight-card-img" style="background:#f2f2f6"><span class="spotlight-card-badge">Monthly</span></div>
-        <div class="spotlight-card-body"><div class="sph"></div><div class="sph s"></div><div class="sph xs"></div></div>
-      </div>
-      <div class="spotlight-card" data-tag="Quarterly">
-        <div class="spotlight-card-img" style="background:#f0f4f0"><span class="spotlight-card-badge">Quarterly</span></div>
-        <div class="spotlight-card-body"><div class="sph"></div><div class="sph s"></div><div class="sph xs"></div></div>
-      </div>
-      <div class="spotlight-card" data-tag="Annual">
-        <div class="spotlight-card-img" style="background:#f5f2ee"><span class="spotlight-card-badge">Annual</span></div>
-        <div class="spotlight-card-body"><div class="sph"></div><div class="sph s"></div><div class="sph xs"></div></div>
-      </div>
-    </div>
-    <div class="spotlight-pager">
-      <span class="spotlight-pg">‹</span>
-      <span class="spotlight-pg on">1</span>
-      <span class="spotlight-pg">2</span>
-      <span class="spotlight-pg">›</span>
-    </div>`;
-  return wrap;
 }
 
 export default function decorate(block) {
@@ -96,38 +47,46 @@ export default function decorate(block) {
 
   block.textContent = '';
 
-  const mediaCol = document.createElement('div');
-  mediaCol.className = 'spotlight-media';
-  if (imgEl) {
-    mediaCol.append(createOptimizedPicture(imgEl.src, imgEl.alt, false, [
-      { media: '(min-width: 900px)', width: '900' },
-      { width: '600' },
+  // the authored image becomes a full-bleed background for the whole section
+  const section = block.closest('.section');
+  if (imgEl && section) {
+    const bg = document.createElement('figure');
+    bg.className = 'spotlight-bg';
+    bg.setAttribute('aria-hidden', 'true');
+    bg.append(createOptimizedPicture(imgEl.src, '', false, [
+      { media: '(min-width: 900px)', width: '2000' },
+      { width: '900' },
     ]));
-  } else {
-    mediaCol.append(buildMockup());
+    section.prepend(bg);
   }
 
-  const textCol = document.createElement('div');
-  textCol.className = 'spotlight-text';
-  textCol.innerHTML = `
-    <h2>${heading}</h2>
-    <p>${desc}</p>
-    ${ctaLink ? `<a href="${ctaLink.href}" class="spotlight-btn">${ctaLink.textContent}</a>` : ''}`;
+  const text = document.createElement('div');
+  text.className = 'spotlight-text rise';
+
+  if (heading) {
+    const h2 = document.createElement('h2');
+    h2.textContent = heading;
+    text.append(h2);
+  }
+  if (desc) {
+    const p = document.createElement('p');
+    p.textContent = desc;
+    text.append(p);
+  }
+  if (ctaLink) {
+    const a = document.createElement('a');
+    a.href = ctaLink.href;
+    a.className = 'cta-primary cta-primary-on-dark arrow-trigger';
+    const label = document.createElement('span');
+    label.textContent = ctaLink.textContent;
+    a.append(label, createArrowCircle());
+    text.append(a);
+  }
 
   const inner = document.createElement('div');
-  inner.className = 'spotlight-inner rise';
-  inner.append(mediaCol, textCol);
+  inner.className = 'spotlight-inner';
+  inner.append(text);
   block.append(inner);
-
-  mediaCol.querySelectorAll('.spotlight-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const { tag } = chip.dataset;
-      mediaCol.querySelectorAll('.spotlight-chip').forEach((c) => c.classList.toggle('on', c === chip));
-      mediaCol.querySelectorAll('.spotlight-card').forEach((card) => {
-        card.style.display = !tag || card.dataset.tag === tag ? '' : 'none';
-      });
-    });
-  });
 
   observeRise(block);
 }

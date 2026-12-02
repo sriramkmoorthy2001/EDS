@@ -13,21 +13,37 @@
 :root {
   /* colors */
   --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
+  --light-color: #f3f6fc;
+  --dark-color: #4a5568;
+  --text-color: #0f1b33;
   --link-color: #0078d4;
   --link-hover-color: #106ebe;
   --accent-color: #0078d4;
-  --accent-color-light: #eff6fc;
+  --accent-color-light: #eaf3fd;
+
+  /* blue-lavender theme */
+  --page-bg: #f5f8ff;
+  --surface: #eaf0fc;
+  --surface-strong: #dde7fa;
+  --border-color: #dbe4f4;
+  --violet: #6b4fe0;
+  --navy: #0b1f3a;
+  --navy-soft: #123562;
+  --brand-gradient: linear-gradient(90deg, #0078d4, #6b4fe0);
+
+  /* landing page (dribbble-style) neutrals */
+  --ink: #0d0c22;
+  --soft: #f3f3f4;
+  --soft-border: #e7e7e9;
+  --muted: #6e6d7a;
 
   /* radius */
   --radius-s: 6px;
   --radius-m: 12px;
 
   /* shadow */
-  --shadow-s: 0 1px 4px rgb(0 0 0 / 8%);
-  --shadow-m: 0 8px 24px rgb(0 0 0 / 12%);
+  --shadow-s: 0 1px 4px rgb(11 31 58 / 8%);
+  --shadow-m: 0 10px 28px rgb(11 31 58 / 14%);
 
   /* fonts */
   --body-font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -48,6 +64,9 @@
 
   /* nav height */
   --nav-height: 64px;
+
+  /* one content width for header, sections and footer */
+  --container: 1280px;
 }
 
 /* fallback fonts */
@@ -83,7 +102,7 @@
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
+  background-color: #fff;
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
@@ -161,6 +180,23 @@ textarea,
 select,
 button {
   font: inherit;
+}
+
+/* page intro (h1 + text) shares the landing page typography */
+main .default-content-wrapper > h1 {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+main .default-content-wrapper > h1 + p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.65;
 }
 
 /* links */
@@ -311,7 +347,7 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: var(--container);
   margin: auto;
   padding: 0 24px;
 }
@@ -329,13 +365,13 @@ main > .section:first-of-type {
 /* section metadata */
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
+  background-color: var(--surface);
   margin: 0;
   padding: 40px 0;
 }
 
 main .section.gray {
-  background-color: #f5f5f5;
+  background-color: var(--surface-strong);
   margin: 0;
   padding: 64px 0;
 }
@@ -343,11 +379,120 @@ main .section.gray {
 /* scroll entrance animation */
 .rise {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rise.rise-left {
+  transform: translateX(-36px);
+}
+
+.rise.rise-right {
+  transform: translateX(36px);
 }
 
 .rise.in {
   opacity: 1;
   transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .rise.rise-left,
+  .rise.rise-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* circular arrow (see scripts/ui.js): rests as up-right, rotates to right on hover */
+.arrow-circle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent-color);
+  box-shadow: 0 2px 8px rgb(11 31 58 / 10%);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.arrow-circle svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cta-primary .arrow-circle {
+  width: 38px;
+  height: 38px;
+  border-color: transparent;
+  background: #fff;
+}
+
+.arrow-trigger:hover .arrow-circle,
+.arrow-trigger:focus-visible .arrow-circle {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.arrow-trigger:hover .arrow-circle svg,
+.arrow-trigger:focus-visible .arrow-circle svg {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-circle,
+  .arrow-circle svg {
+    transition: none;
+  }
+}
+
+/* primary call to action: black pill with a circular arrow */
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: 52px;
+  box-sizing: border-box;
+  padding: 0 7px 0 28px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+a.cta-primary:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+a.cta-primary:any-link:hover {
+  background: transparent;
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* on coloured or dark sections a black label would vanish, so the button fills white */
+a.cta-primary-on-dark:any-link:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-primary {
+    transition: none;
+  }
 }

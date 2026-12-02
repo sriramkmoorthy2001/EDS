@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createArrowCircle } from '../../scripts/ui.js';
 
 // authors mark a word or phrase as `((accented text))(color)` in the heading,
 // e.g. "This is my ((second)) heading" -> "This is my ((second))(red) heading"
@@ -96,7 +97,12 @@ function buildSlide(row) {
     if (p.querySelector('a.button, a')) {
       const link = p.querySelector('a');
       if (link && p.children.length === 1 && p.textContent.trim() === link.textContent.trim()) {
-        link.className = 'highlight-cta';
+        // the shared primary call to action
+        const label = document.createElement('span');
+        label.textContent = link.textContent;
+        link.textContent = '';
+        link.className = 'cta-primary arrow-trigger';
+        link.append(label, createArrowCircle());
         content.append(link);
         return;
       }
