@@ -76,15 +76,15 @@
   width: 100%;
   max-width: 1160px;
   margin: 0 auto;
-  padding: 40px 24px 64px;
+  padding: 40px 68px 64px;
   color: var(--text-color, #1a1a1a);
 }
 
 @media (width >= 900px) {
   .highlight-content {
-    max-width: 620px;
+    max-width: 660px;
     margin: 0;
-    padding: 0 0 96px 48px;
+    padding: 0 0 96px 88px;
   }
 }
 
@@ -139,7 +139,24 @@ a.highlight-cta:focus-visible {
   outline-offset: 2px;
 }
 
-/* carousel controls - fluent acrylic style */
+/* carousel controls - centered bottom bar */
+.highlight-controls {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (width >= 900px) {
+  .highlight-controls {
+    bottom: 32px;
+  }
+}
+
 .highlight-arrow {
   position: absolute;
   z-index: 2;
@@ -148,21 +165,22 @@ a.highlight-cta:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border: 1px solid rgb(255 255 255 / 60%);
   border-radius: 50%;
   background-color: rgb(255 255 255 / 70%);
   backdrop-filter: blur(16px);
   color: #1a1a1a;
   cursor: pointer;
+  padding: 0;
   box-shadow: var(--shadow-s, 0 1px 4px rgb(0 0 0 / 8%));
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .highlight-arrow svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .highlight-arrow:hover {
@@ -181,30 +199,6 @@ a.highlight-cta:focus-visible {
 @media (width >= 900px) {
   .highlight-arrow-prev { left: 24px; }
   .highlight-arrow-next { right: 24px; }
-}
-
-.highlight-controls {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 10px 8px 8px;
-  border-radius: 999px;
-  background-color: rgb(255 255 255 / 65%);
-  backdrop-filter: blur(16px);
-  box-shadow: var(--shadow-s, 0 1px 4px rgb(0 0 0 / 8%));
-}
-
-@media (width >= 900px) {
-  .highlight-controls {
-    left: 48px;
-    transform: none;
-    bottom: 32px;
-  }
 }
 
 .highlight-playpause {
